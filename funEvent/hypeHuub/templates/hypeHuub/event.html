@@ -1,0 +1,31 @@
+{%extends 'main.html'%} {% block content%}
+<h1 class="container display-1 container fw-bold text-success">
+  <span class="border border-black bg-white">hype</span
+  ><span class="bg-danger text-white">Huub</span>
+</h1>
+<h2 class="lead text-danger">Welcome to your world of Events</h2>
+<div>
+  {% for events in events%}
+  <div class="my-5 py-4">
+    <img src="{{event.image}}" alt="event image" />
+    <div class="display-3 fw-bold">{{event.name}}</div>
+    <div class="lead text-success fw-semibold">{{event.description}}</div>
+    <div class="fs-3">
+      <span class="badge bg-success text-light px-2">Location</span
+      >&nbsp;{{event.location}}
+    </div>
+    <div class="fs-3">
+      <span class="badge bg-success text-light px-2">Price</span
+      >&nbsp; KES {{event.price}}
+    </div>
+</div>
+    <br />
+    <a href="{% url 'event_detail' shoes.pk %}"class=" badge bg-success text-decoration-none text-light">View Details</a>
+    <a href="{% url 'updateEvent' shoes.pk %}" class=" badge bg-success text-decoration-none text-light">Update Event</a>
+    <a href="{% url 'deleteEvent' shoes.pk %}" class=" badge bg-success text-decoration-none text-light">Delete Event</a>
+    <a href="{% url 'createEvent'%}" class=" badge bg-success text-decoration-none text-light">Add Event</a>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock%}

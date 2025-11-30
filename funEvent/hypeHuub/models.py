@@ -1,5 +1,5 @@
 from django.db import models
-class tickets(models.Model):
+class event(models.Model):
     name = models.CharField(max_length=200)
     description = models.CharField(max_length=200)
     location = models.CharField(max_length=200)
