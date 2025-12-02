@@ -28,11 +28,11 @@ def event_detail(request, pk):
     return render(request, 'hypeHuub/event_detail.html',context)
 
 def updateEvent(request, pk):
-    Events = event.objects.get(id = pk )
-    form = eventForm(instance = event)
+    evt = event.objects.get(id=pk)
+    form = eventForm(instance=evt)
 
     if request.method == "POST":
-        form = eventForm(request.POST, instance=event)
+        form = eventForm(request.POST, instance=evt)
         if form.is_valid():
             form.save()
             return redirect("readEvent")
