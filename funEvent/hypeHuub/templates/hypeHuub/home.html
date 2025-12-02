@@ -1,7 +1,17 @@
-{%extends 'main.html'%} {% block content%}
-<div class="container display-1 fw-bold text-center">
-  <span class="badge rounded-pill bg-light text-danger border border-dark">
-    hype<span class="bg-danger text-black px-2 rounded-pill">Huub</span>
-  </span>
+{% extends 'main.html' %} {% block content %}
+<div class="container my-5">
+  <!-- Hero -->
+  <div
+    class="p-5 rounded-4 text-center"
+    style="
+      background: linear-gradient(135deg, #ffe5e5, #fff);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    "
+  >
+    <h1 class="display-4 fw-bold">EventHub</h1>
+    <p class="lead fw-normal">Your gateway to new adventures and gatherings.</p>
+    <a href="{% url 'createEvent' %}" class="btn btn-danger px-4">Post Event</a>
+    <a href="{% url 'readEvent' %}" class="btn btn-danger px-4">View Events</a>
+  </div>
 </div>
-{% endblock%}
+{% endblock %}

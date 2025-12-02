@@ -2,26 +2,9 @@
 <div class="container py-5">
   <form action="" method="POST">
     {%csrf_token%} {{form.as_p}}
-    <input type="submit" value="submit" />
-    <button type="submit">Update Event</button>
+   <input type="submit" value="Submit" class="bg-danger rounded-4" />
+    <button type="submit" class="rounded-4 bg-danger">Update Event</button>
   </form>
 </div>
 
-{% endblock %}
-{% extends 'main.html' %}
-
-{% block content %}
-
-<div class="container py-5">
-    <form action="" method="POST">
-        <!-- 
-        - csrf token 
-        - form 
-        - button to submit
-        -->
-        {% csrf_token %}
-        {{ form.as_p }}
-        <input type="submit" value="submit">
-    </form>
-</div>
 {% endblock %}

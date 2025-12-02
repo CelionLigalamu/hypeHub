@@ -1,16 +1,24 @@
 {%extends 'main.html'%}
 {% block content%}
-<div class="my-5 py-4">
-    <img src="{{event.image}}" alt="event image" />
-    <div class="display-3 fw-bold">{{event.name}}</div>
-    <div class="lead text-success fw-semibold">{{event.description}}</div>
+  <div class="py-4">
+    <div class="display-3 fw-bold text-danger">{{events.name}}</div>
+     <img src="{{events.image}}" alt="event image" class="my-4 ms-3" />
+    <div class="lead ">{{event.description}}</div>
     <div class="fs-3">
-      <span class="badge bg-success text-light px-2">Location</span
-      >&nbsp;{{event.location}}
+      <span class="badge bg-danger text-light px-2">Location</span
+      >&nbsp;{{events.location}}
     </div>
     <div class="fs-3">
-      <span class="badge bg-success text-light px-2">Price</span
-      >&nbsp; KES {{event.price}}
+      <span class="badge bg-danger text-light px-2">Regular</span
+      >&nbsp; KES {{events.price_regular}}
+    </div>
+    <div class="fs-3">
+      <span class="badge bg-danger text-light px-2">VIP</span
+      >&nbsp; KES {{events.price_vip}}
+    </div>
+    <div class="fs-3">
+      <span class="badge bg-danger text-light px-2">VVIP</span
+      >&nbsp; KES {{events.price_vvip}}
     </div>
 </div>
 

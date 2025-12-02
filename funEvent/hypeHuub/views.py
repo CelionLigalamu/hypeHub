@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from .forms import eventForm
-from .models import Event
+from .models import event
 # Create your views here.
 def home(request):
     return render(request, 'hypeHuub/home.html')
@@ -18,22 +18,21 @@ def createEvent(request):
     return render(request, "hypeHuub/forms.html", context)
 
 def readEvent(request):
-     Events= Event.objects.all()
-     context={"events": Events}
-     return render(request,"hypeHuub/events.html",context)
+     events= event.objects.all()
+     context={"events": events}
+     return render(request,"hypeHuub/event.html",context)
 
 def event_detail(request, pk):
-    Events = Event.objects.get(id=pk)
+    Events = event.objects.get(id=pk)
     context={"events": Events}
-    return render(request, 'hypeHuub/_detail.html',context)
+    return render(request, 'hypeHuub/event_detail.html',context)
 
-def updateShoe(request, pk):
-
-    event = Event.objects.get(id = pk )
-    form = eventForm(instance = Event)
+def updateEvent(request, pk):
+    Events = event.objects.get(id = pk )
+    form = eventForm(instance = event)
 
     if request.method == "POST":
-        form = eventForm(request.POST, instance= Event)
+        form = eventForm(request.POST, instance=event)
         if form.is_valid():
             form.save()
             return redirect("readEvent")
@@ -41,12 +40,12 @@ def updateShoe(request, pk):
     context = {"form": form}
     return render(request, "hypeHuub/forms.html", context)
 
-def deleteShoe(request, pk):
-    shoe = Event.objects.get(id = pk)
+def deleteEvent(request, pk):
+    Events = event.objects.get(id = pk)
 
     if request.method == "POST":
-        shoe.delete()
-        return redirect("readShoe")
-    context ={"shoes":shoe}
+        Events.delete()
+        return redirect("readEvent")
+    context ={"event":Events}
     return render(request, "hypeHuub/delete.html", context)
 
