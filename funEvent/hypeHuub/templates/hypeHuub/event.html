@@ -1,5 +1,5 @@
 {%extends 'main.html'%} {% block content%}
-  {% for event in events%}
+  {% for event in events %}
   <div class="p-4 bg-light rounded-3 shadow-sm text-center my-4">
   <h2 class="fw-bold text-danger">
     🔥 Lights on. Crowd ready. Energy rising. 🎉
@@ -9,21 +9,31 @@
   </p>
 </div>
   <div class="py-4">
-    <div class="display-3 fw-bold text-danger">{{event.name}}</div>
-     <img src="{{event.image}}" alt="event image" class="my-4 ms-3" />
-    <div class="lead ">{{event.description}}</div>
+    <div class="display-3 fw-bold text-danger">{{ event.name }}</div>
+    {% if event.image %}
+    <img src="{{ event.image }}" alt="event image" class="my-4 ms-3" style="max-width: 400px;" />
+    {% endif %}
+    <div class="lead">{{ event.description }}</div>
     <div class="fs-3">
-      <span class="badge bg-danger text-light px-2">Location</span
-      >&nbsp;{{event.location}}
+      <span class="badge bg-danger text-light px-2">Location</span>
+      &nbsp;{{ event.location }}
     </div>
-</div>
+    <div class="fs-5 mt-3">
+      <span class="badge bg-success text-light px-2">Regular</span> KES {{ event.price_regular }}
+      <span class="badge bg-warning text-dark px-2 ms-2">VIP</span> KES {{ event.price_vip }}
+      <span class="badge bg-info text-dark px-2 ms-2">VVIP</span> KES {{ event.price_vvip }}
+    </div>
     <br />
-    <a href="{% url 'event_detail' event.pk %}"class=" badge bg-danger text-decoration-none text-light">View Details</a>
-    <a href="{% url 'updateEvent' event.pk %}" class=" badge bg-danger text-decoration-none text-light">Update Event</a>
-    <a href="{% url 'deleteEvent' event.pk %}" class=" badge bg-danger text-decoration-none text-light">Delete Event</a>
-    <a href="{% url 'createEvent'%}" class=" badge bg-danger text-decoration-none text-light">Add Event</a>
+    <a href="{% url 'event_detail' event.pk %}" class="badge bg-danger text-decoration-none text-light">View Details</a>
+    <a href="{% url 'updateEvent' event.pk %}" class="badge bg-danger text-decoration-none text-light">Update Event</a>
+    <a href="{% url 'deleteEvent' event.pk %}" class="badge bg-danger text-decoration-none text-light">Delete Event</a>
+    <a href="{% url 'createEvent' %}" class="badge bg-danger text-decoration-none text-light">Add Event</a>
+  </div>
+  {% empty %}
+  <div class="p-4 bg-light rounded-3 shadow-sm text-center my-4">
+    <h3 class="text-muted">No events found</h3>
+    <a href="{% url 'createEvent' %}" class="btn btn-danger mt-3">Add Your First Event</a>
   </div>
   {% endfor %}
-</div>
 
 {% endblock%}

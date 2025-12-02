@@ -1,25 +1,28 @@
 {%extends 'main.html'%}
 {% block content%}
   <div class="py-4">
-    <div class="display-3 fw-bold text-danger">{{events.name}}</div>
-     <img src="{{events.image}}" alt="event image" class="my-4 ms-3" />
-    <div class="lead ">{{event.description}}</div>
+    <div class="display-3 fw-bold text-danger">{{ event.name }}</div>
+    <img src="{{ event.image }}" alt="event image" class="my-4 ms-3" style="max-width: 400px;" />
+    <div class="lead">{{ event.description }}</div>
     <div class="fs-3">
-      <span class="badge bg-danger text-light px-2">Location</span
-      >&nbsp;{{events.location}}
+      <span class="badge bg-danger text-light px-2">Location</span>
+      &nbsp;{{ event.location }}
     </div>
     <div class="fs-3">
-      <span class="badge bg-danger text-light px-2">Regular</span
-      >&nbsp; KES {{events.price_regular}}
+      <span class="badge bg-success text-light px-2">Regular</span>
+      &nbsp; KES {{ event.price_regular }}
     </div>
     <div class="fs-3">
-      <span class="badge bg-danger text-light px-2">VIP</span
-      >&nbsp; KES {{events.price_vip}}
+      <span class="badge bg-warning text-dark px-2">VIP</span>
+      &nbsp; KES {{ event.price_vip }}
     </div>
     <div class="fs-3">
-      <span class="badge bg-danger text-light px-2">VVIP</span
-      >&nbsp; KES {{events.price_vvip}}
+      <span class="badge bg-info text-dark px-2">VVIP</span>
+      &nbsp; KES {{ event.price_vvip }}
     </div>
-</div>
-
+    <br />
+    <a href="{% url 'updateEvent' event.pk %}" class="badge bg-danger text-decoration-none text-light">Update Event</a>
+    <a href="{% url 'deleteEvent' event.pk %}" class="badge bg-danger text-decoration-none text-light">Delete Event</a>
+    <a href="{% url 'readEvent' %}" class="badge bg-secondary text-decoration-none text-light">Back to Events</a>
+  </div>
 {% endblock%}
