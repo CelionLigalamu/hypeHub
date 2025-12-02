@@ -1,7 +1,7 @@
 from django.forms import ModelForm
-from .models import Event
+from .models import event
 
 class eventForm(ModelForm):
     class Meta: 
-        model = Event
+        model = event
         fields = '__all__'

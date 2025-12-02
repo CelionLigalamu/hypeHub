@@ -5,24 +5,19 @@
 </h1>
 <h2 class="lead text-danger">Welcome to your world of Events</h2>
 <div>
-  {% for events in events%}
+  {% for evt in events %}
   <div class="my-5 py-4">
-    <img src="{{event.image}}" alt="event image" />
-    <div class="display-3 fw-bold">{{event.name}}</div>
-    <div class="lead text-success fw-semibold">{{event.description}}</div>
+    <img src="{{evt.image}}" alt="event image" />
+    <div class="display-3 fw-bold">{{evt.name}}</div>
+    <div class="lead text-success fw-semibold">{{evt.description}}</div>
     <div class="fs-3">
       <span class="badge bg-success text-light px-2">Location</span
-      >&nbsp;{{event.location}}
+      >&nbsp;{{evt.location}}
     </div>
-    <div class="fs-3">
-      <span class="badge bg-success text-light px-2">Price</span
-      >&nbsp; KES {{event.price}}
-    </div>
-</div>
     <br />
-    <a href="{% url 'event_detail' shoes.pk %}"class=" badge bg-success text-decoration-none text-light">View Details</a>
-    <a href="{% url 'updateEvent' shoes.pk %}" class=" badge bg-success text-decoration-none text-light">Update Event</a>
-    <a href="{% url 'deleteEvent' shoes.pk %}" class=" badge bg-success text-decoration-none text-light">Delete Event</a>
+    <a href="{% url 'event_detail' evt.pk %}" class=" badge bg-success text-decoration-none text-light">View Details</a>
+    <a href="{% url 'updateEvent' evt.pk %}" class=" badge bg-success text-decoration-none text-light">Update Event</a>
+    <a href="{% url 'deleteEvent' evt.pk %}" class=" badge bg-success text-decoration-none text-light">Delete Event</a>
     <a href="{% url 'createEvent'%}" class=" badge bg-success text-decoration-none text-light">Add Event</a>
   </div>
   {% endfor %}

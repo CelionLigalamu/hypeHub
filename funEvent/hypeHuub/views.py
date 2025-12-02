@@ -1,16 +1,16 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from .forms import eventForm
-from .models import Event
-# Create your views here.
+from .models import event
+
 def home(request):
     return render(request, 'hypeHuub/home.html')
-# Create your views here.
+
 def createEvent(request):
     form = eventForm()
 
     if request.method == "POST":
-        form = eventForm(request.POST) # gets the data from what the user has input
+        form = eventForm(request.POST)
         if form.is_valid():
             form.save()
             return redirect("readEvent")
@@ -18,22 +18,22 @@ def createEvent(request):
     return render(request, "hypeHuub/forms.html", context)
 
 def readEvent(request):
-     Events= Event.objects.all()
+     Events= event.objects.all()
      context={"events": Events}
-     return render(request,"hypeHuub/events.html",context)
+     return render(request,"hypeHuub/event.html",context)
 
 def event_detail(request, pk):
-    Events = Event.objects.get(id=pk)
+    Events = event.objects.get(id=pk)
     context={"events": Events}
-    return render(request, 'hypeHuub/_detail.html',context)
+    return render(request, 'hypeHuub/event_detail.html',context)
 
-def updateShoe(request, pk):
+def updateEvent(request, pk):
 
-    event = Event.objects.get(id = pk )
-    form = eventForm(instance = Event)
+    evt = event.objects.get(id = pk )
+    form = eventForm(instance = evt)
 
     if request.method == "POST":
-        form = eventForm(request.POST, instance= Event)
+        form = eventForm(request.POST, instance= evt)
         if form.is_valid():
             form.save()
             return redirect("readEvent")
@@ -41,12 +41,12 @@ def updateShoe(request, pk):
     context = {"form": form}
     return render(request, "hypeHuub/forms.html", context)
 
-def deleteShoe(request, pk):
-    shoe = Event.objects.get(id = pk)
+def deleteEvent(request, pk):
+    evt = event.objects.get(id = pk)
 
     if request.method == "POST":
-        shoe.delete()
-        return redirect("readShoe")
-    context ={"shoes":shoe}
+        evt.delete()
+        return redirect("readEvent")
+    context ={"event":evt}
     return render(request, "hypeHuub/delete.html", context)
 
